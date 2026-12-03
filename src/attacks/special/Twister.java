@@ -11,8 +11,10 @@ public class Twister extends SpecialMove {
     }
 
     @Override
-    protected void applyOppEffects(Pokemon p){
-        p.setCondition(new Effect().chance(0.3).condition(Status.BURN));
+    protected void applyOppEffects(Pokemon p) {
+        if (Math.random() < 0.20) {
+            Effect.flinch(p);
+        }
     }
 
 }
